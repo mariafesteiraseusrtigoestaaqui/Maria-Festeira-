@@ -1,0 +1,733 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Festeira | Embalagens & Artigos para Festas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter e Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pink: '#FF4D8D',
+                            pinkLight: '#FFF0F5',
+                            pinkDark: '#D9326F',
+                            gold: '#F59E0B',
+                            cream: '#FFFDF9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-cream text-slate-800 antialiased selection:bg-brand-pink selection:text-white">
+
+    <!-- Barra de Anúncios Superior -->
+    <div class="bg-brand-pink text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        🎉 Frete grátis para compras acima de R$ 199,00 | Enviamos para todo o Brasil!
+    </div>
+
+    <!-- Cabeçalho / Navegação -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-pink to-amber-400 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                    <i data-lucide="party-popper" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">Maria <span class="text-brand-pink">Festeira</span></span>
+                    <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold -mt-1">Embalagens & Festas</span>
+                </div>
+            </a>
+
+            <!-- Barra de Busca Desktop -->
+            <div class="hidden md:flex flex-1 max-w-md relative">
+                <input 
+                    type="text" 
+                    id="searchInput"
+                    placeholder="Buscar caixa milk, sacola kraft, tubete..." 
+                    class="w-full pl-10 pr-4 py-2.5 rounded-full bg-slate-100/80 border border-transparent focus:border-brand-pink focus:bg-white focus:outline-none text-sm transition-all"
+                >
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+            </div>
+
+            <!-- Botão Carrinho -->
+            <div class="flex items-center gap-3">
+                <button 
+                    onclick="toggleCart()" 
+                    class="relative p-3 rounded-2xl bg-brand-pinkLight text-brand-pink hover:bg-brand-pink hover:text-white transition-colors flex items-center gap-2 font-semibold text-sm"
+                    aria-label="Abrir carrinho"
+                >
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Sacola</span>
+                    <span id="cartCount" class="bg-brand-pink text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de Busca Mobile -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="Buscar embalagens..." 
+                    class="w-full pl-9 pr-4 py-2 rounded-xl bg-slate-100 border border-transparent focus:border-brand-pink focus:bg-white focus:outline-none text-sm"
+                >
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner Principal (Hero) -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-amber-50/60 border-b border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-pink-200 text-brand-pink text-xs font-bold uppercase tracking-wider shadow-sm">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        Tudo para encantar seus convidados
+                    </div>
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 leading-tight">
+                        Embalagens criativas que transformam <span class="text-brand-pink">cada detalhe</span> da sua festa.
+                    </h1>
+                    <p class="text-slate-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                        Caixas personalizadas, sacolas kraft, potes acrílicos, tubetes e formas para doces finos com acabamento impecável e entrega rápida.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalogo" class="px-7 py-3.5 rounded-2xl bg-brand-pink hover:bg-brand-pinkDark text-white font-semibold shadow-lg shadow-pink-500/25 transition-all flex items-center gap-2">
+                            Ver Embalagens
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destaque Visual sem Fotos -->
+                <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-6">
+                            <div class="bg-white p-6 rounded-3xl shadow-md border border-pink-100 flex flex-col gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-pink-50 text-brand-pink flex items-center justify-center">
+                                    <i data-lucide="gift" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Caixas Cartonadas & Laços</p>
+                                    <p class="text-xs text-slate-500 mt-1">Acabamento rígido para convites e lembranças</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-3xl shadow-md border border-pink-100 flex flex-col gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Sacolas Lembrancinha</p>
+                                    <p class="text-xs text-slate-500 mt-1">Modelos Kraft e Couchê com alça reforçada</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-white p-6 rounded-3xl shadow-md border border-pink-100 flex flex-col gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-500 flex items-center justify-center">
+                                    <i data-lucide="cake" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Caixas para Doces & Bolos</p>
+                                    <p class="text-xs text-slate-500 mt-1">Visor em acetato e certificação alimentar</p>
+                                </div>
+                            </div>
+                            <div class="bg-white p-6 rounded-3xl shadow-md border border-pink-100 flex flex-col gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">Kits Personalizados</p>
+                                    <p class="text-xs text-slate-500 mt-1">Potes acrílicos, frascos e caixas milk</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Embalagens -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-brand-pink font-bold text-xs uppercase tracking-wider">Nosso Estoque</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">Catálogo de Embalagens</h2>
+            </div>
+
+            <!-- Filtros por Categoria -->
+            <div id="categoryFilters" class="flex flex-wrap gap-2">
+                <button data-category="todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-brand-pink text-white shadow-sm transition-all">
+                    Todas
+                </button>
+                <button data-category="caixas" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-pink transition-all">
+                    Caixas Personalizadas
+                </button>
+                <button data-category="sacolas" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-pink transition-all">
+                    Sacolas
+                </button>
+                <button data-category="doces" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-pink transition-all">
+                    Doces & Bolos
+                </button>
+                <button data-category="lembrancinhas" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-brand-pink transition-all">
+                    Potes & Tubetes
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Os cards serão renderizados via JavaScript com fotos e nomes exatos -->
+        </div>
+
+        <!-- Mensagem de Nenhum Resultado -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100">
+            <i data-lucide="package-search" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-slate-800">Nenhuma embalagem encontrada</h3>
+            <p class="text-slate-500 text-sm mt-1">Tente buscar por outro nome ou limpar os filtros selecionados.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-brand-pink text-white text-sm font-semibold">
+                Mostrar todas as embalagens
+            </button>
+        </div>
+    </main>
+
+    <!-- Seção de Diferenciais -->
+    <section class="bg-white border-y border-pink-100 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex items-start gap-4 p-6 rounded-3xl bg-pink-50/50 border border-pink-100">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-pink text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Papel de Alta Gramatura</h3>
+                        <p class="text-sm text-slate-600 mt-1">Embalagens firmes em papel Offset 240g, Kraft ou acetato cristal de alta transparência.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-6 rounded-3xl bg-amber-50/50 border border-amber-100">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Corte e Vinco Perfeitos</h3>
+                        <p class="text-sm text-slate-600 mt-1">Montagem prática e rápida sem necessidade de cola na maioria dos modelos.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-6 rounded-3xl bg-emerald-50/50 border border-emerald-100">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900">Pronta Entrega</h3>
+                        <p class="text-sm text-slate-600 mt-1">Despacho em até 24 horas úteis com embalagem reforçada para não amassar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="bg-slate-900 text-slate-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center gap-2 text-white mb-4">
+                    <i data-lucide="party-popper" class="w-6 h-6 text-brand-pink"></i>
+                    <span class="font-display font-extrabold text-xl">Maria <span class="text-brand-pink">Festeira</span></span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+                    Especialistas em embalagens para festas, confeitaria e lembrancinhas personalizadas. Qualidade e carinho em cada pacote.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Categorias Principais</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="#catalogo" onclick="filterByCategory('caixas')" class="hover:text-brand-pink transition-colors">Caixas Milk & Pirâmide</a></li>
+                    <li><a href="#catalogo" onclick="filterByCategory('sacolas')" class="hover:text-brand-pink transition-colors">Sacolas Kraft & Coloridas</a></li>
+                    <li><a href="#catalogo" onclick="filterByCategory('doces')" class="hover:text-brand-pink transition-colors">Caixas para Brigadeiros e Fatias</a></li>
+                    <li><a href="#catalogo" onclick="filterByCategory('lembrancinhas')" class="hover:text-brand-pink transition-colors">Tubetes e Latinhas Mint to Be</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4">Localização</h4>
+                <div class="flex items-start gap-2.5 text-sm text-slate-400 leading-relaxed">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-brand-pink shrink-0 mt-1"></i>
+                    <p>
+                        Rua Washington Luiz, 1361<br>
+                        Vila São Carlos, Mogi Guaçu - SP<br>
+                        CEP: 13847-120
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            © 2026 Maria Festeira Embalagens. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Drawer Lateral do Carrinho -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Painel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-pink"></i>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Sua Sacola de Compras</h3>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Lista de Itens -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Itens inseridos via JS -->
+            </div>
+
+            <!-- Rodapé do Carrinho -->
+            <div class="p-6 border-t border-slate-100 bg-slate-50 space-y-4">
+                <div class="flex items-center justify-between text-sm text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-bold text-lg text-slate-900">R$ 0,00</span>
+                </div>
+                <button 
+                    onclick="checkoutOrder()" 
+                    id="checkoutBtn"
+                    disabled
+                    class="w-full py-3.5 rounded-2xl bg-brand-pink hover:bg-brand-pinkDark disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold shadow-lg shadow-pink-500/20 transition-all flex items-center justify-center gap-2"
+                >
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    Finalizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Detalhes da Embalagem -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeProductModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
+        <div id="productModalContent" class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl z-10">
+            <!-- Conteúdo preenchido dinamicamente -->
+        </div>
+    </div>
+
+    <!-- Toast de Notificação -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium">
+        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toastMessage">Produto adicionado à sacola!</span>
+    </div>
+
+    <script>
+        // Catálogo com nomes exatos de embalagens (sem fotos)
+        const embalagens = [
+            {
+                id: 1,
+                nome: "Sacola Papel Kraft Alça Torcida (Kit 10 un)",
+                categoria: "sacolas",
+                preco: 18.90,
+                medidas: "18cm x 22cm x 9cm",
+                material: "Papel Kraft Natural 150g",
+                descricao: "Sacola ecológica resistente em papel kraft natural com alça de papel torcido. Ideal para lembrancinhas rústicas, kits corporativos e presentes.",
+                icone: "shopping-bag"
+            },
+            {
+                id: 2,
+                nome: "Caixa Presente Cartonada com Laço Cetim",
+                categoria: "caixas",
+                preco: 24.50,
+                medidas: "15cm x 15cm x 8cm",
+                material: "Papelão Rígido Revestido",
+                descricao: "Caixa rígida de luxo com tampa e acabamento em fita de cetim. Perfeita para convites de padrinhos, doces finos e lembranças especiais.",
+                icone: "gift"
+            },
+            {
+                id: 3,
+                nome: "Caixa Visor Transparente para Doces (10 un)",
+                categoria: "doces",
+                preco: 22.00,
+                medidas: "16cm x 12cm x 4cm",
+                material: "Papel Triplex 250g + Acetato",
+                descricao: "Caixa branca com visor amplo em acetato cristal para valorizar brigadeiros gourmet, trufas, macarons e bem-casados.",
+                icone: "package"
+            },
+            {
+                id: 4,
+                nome: "Sacola Presente Rosa Pastel Premium (10 un)",
+                categoria: "sacolas",
+                preco: 26.90,
+                medidas: "20cm x 25cm x 10cm",
+                material: "Papel Couchê 180g Fosco",
+                descricao: "Sacola delicada em tom rosa pastel com alça de gorgurão reforçada. Excelente acabamento para festas infantis, chá revelação e 15 anos.",
+                icone: "shopping-bag"
+            },
+            {
+                id: 5,
+                nome: "Caixa Milk Personalizável Branca (20 un)",
+                categoria: "caixas",
+                preco: 19.90,
+                medidas: "13cm x 6cm x 6cm",
+                material: "Papel Offset 240g",
+                descricao: "Modelo clássico de caixa milk com vinco profissional para fechamento superior. Pronta para receber apliques 3D, fitas e tags.",
+                icone: "box"
+            },
+            {
+                id: 6,
+                nome: "Pote Acrílico Redondo com Tampa (20 un)",
+                categoria: "lembrancinhas",
+                preco: 21.50,
+                medidas: "5cm diâmetro x 4cm altura",
+                material: "Poliestireno Cristal (Acrílico)",
+                descricao: "Potinho transparente de alta nitidez para balinhas, confetes, suspiros ou brigadeiro de colher. Tampa com vedação firme.",
+                icone: "cylinder"
+            },
+            {
+                id: 7,
+                nome: "Caixa Fatia de Bolo / Torta com Alça (15 un)",
+                categoria: "doces",
+                preco: 27.90,
+                medidas: "14cm x 10cm x 9cm",
+                material: "Papel Cartão Certificado Alimentos",
+                descricao: "Embalagem prática e higiênica para entrega ou lembrança de fatias de bolo, tortas e sobremesas geladas.",
+                icone: "cake"
+            },
+            {
+                id: 8,
+                nome: "Frasco Vidro Mini com Rolha Cortiça (12 un)",
+                categoria: "lembrancinhas",
+                preco: 32.00,
+                medidas: "7cm altura x 3cm diâmetro (40ml)",
+                material: "Vidro Transparente + Cortiça Natural",
+                descricao: "Garrafinhas charmosas com rolha de cortiça, muito usadas para sais de banho, temperos gourmet, mel ou confetes coloridos.",
+                icone: "flask-conical"
+            }
+        ];
+
+        // Estado da Aplicação
+        let cart = [];
+        let currentCategory = 'todos';
+        let searchQuery = '';
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderProducts();
+            setupEventListeners();
+        });
+
+        // Configurar Eventos de Busca e Filtro
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            const searchInputMobile = document.getElementById('searchInputMobile');
+
+            const handleSearch = (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                // Sincroniza os dois campos de busca
+                searchInput.value = e.target.value;
+                searchInputMobile.value = e.target.value;
+                renderProducts();
+            };
+
+            searchInput.addEventListener('input', handleSearch);
+            searchInputMobile.addEventListener('input', handleSearch);
+
+            // Botões de filtro
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterByCategory(btn.dataset.category);
+                });
+            });
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-brand-pink', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.remove('bg-brand-pink', 'text-white', 'shadow-sm');
+                }
+            });
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            filterByCategory('todos');
+        }
+
+        // Renderizar Cards de Embalagens
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = embalagens.filter(item => {
+                const matchesCategory = currentCategory === 'todos' || item.categoria === currentCategory;
+                const matchesSearch = item.nome.toLowerCase().includes(searchQuery) || 
+                                      item.descricao.toLowerCase().includes(searchQuery) ||
+                                      item.material.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group p-5">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-brand-pinkLight text-[11px] font-bold uppercase tracking-wider text-brand-pink">
+                            ${getCategoryLabel(item.categoria)}
+                        </span>
+                        <div class="w-10 h-10 rounded-2xl bg-slate-50 text-slate-500 group-hover:bg-brand-pinkLight group-hover:text-brand-pink transition-colors flex items-center justify-center">
+                            <i data-lucide="${item.icone}" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 onclick="openProductModal(${item.id})" class="font-bold text-slate-900 text-base leading-snug hover:text-brand-pink cursor-pointer transition-colors">
+                                ${item.nome}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+                                ${item.descricao}
+                            </p>
+                            <div class="mt-3 space-y-1">
+                                <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                    <i data-lucide="ruler" class="w-3.5 h-3.5 text-brand-pink shrink-0"></i>
+                                    <span>${item.medidas}</span>
+                                </p>
+                                <p class="text-xs text-slate-600 flex items-center gap-1.5">
+                                    <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-pink shrink-0"></i>
+                                    <span class="truncate">${item.material}</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Valor do pacote</span>
+                                <span class="font-display font-extrabold text-lg text-slate-900">
+                                    ${formatCurrency(item.preco)}
+                                </span>
+                            </div>
+                            <button 
+                                onclick="addToCart(${item.id})" 
+                                class="px-4 py-2.5 rounded-xl bg-brand-pinkLight hover:bg-brand-pink text-brand-pink hover:text-white font-semibold text-sm transition-colors flex items-center gap-1.5"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                Adicionar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function getCategoryLabel(cat) {
+            const labels = {
+                caixas: 'Caixas',
+                sacolas: 'Sacolas',
+                doces: 'Doces & Bolos',
+                lembrancinhas: 'Potes & Frascos'
+            };
+            return labels[cat] || cat;
+        }
+
+        // Modal de Detalhes
+        function openProductModal(id) {
+            const item = embalagens.find(p => p.id === id);
+            if (!item) return;
+
+            const modal = document.getElementById('productModal');
+            const content = document.getElementById('productModalContent');
+
+            content.innerHTML = `
+                <div class="p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-2xl bg-pink-50 text-brand-pink flex items-center justify-center">
+                                    <i data-lucide="${item.icone}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-pink-50 text-brand-pink text-xs font-bold uppercase">
+                                    ${getCategoryLabel(item.categoria)}
+                                </span>
+                            </div>
+                            <button onclick="closeProductModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-display font-extrabold text-xl text-slate-900 mt-4">${item.nome}</h3>
+                        <p class="font-display font-extrabold text-2xl text-brand-pink mt-2">${formatCurrency(item.preco)}</p>
+                        
+                        <p class="text-sm text-slate-600 mt-4 leading-relaxed">${item.descricao}</p>
+
+                        <div class="mt-5 space-y-2.5 bg-slate-50 p-4 rounded-2xl text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Dimensões:</span>
+                                <span class="font-semibold text-slate-800">${item.medidas}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Material:</span>
+                                <span class="font-semibold text-slate-800">${item.material}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="addToCart(${item.id}); closeProductModal();" 
+                        class="mt-6 w-full py-3.5 rounded-2xl bg-brand-pink hover:bg-brand-pinkDark text-white font-bold shadow-lg shadow-pink-500/20 transition-all flex items-center justify-center gap-2"
+                    >
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        Adicionar à Sacola
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Gerenciamento do Carrinho
+        function addToCart(id) {
+            const product = embalagens.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.nome}" adicionado!`);
+        }
+
+        function updateQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countBadge = document.getElementById('cartCount');
+            const container = document.getElementById('cartItemsContainer');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            const subtotal = cart.reduce((acc, item) => acc + (item.preco * item.qty), 0);
+
+            countBadge.textContent = totalItems;
+            subtotalEl.textContent = formatCurrency(subtotal);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-bold text-slate-700">Sua sacola está vazia</p>
+                        <p class="text-xs text-slate-500 mt-1">Escolha embalagens incríveis para sua festa!</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-pink-100 text-brand-pink flex items-center justify-center shrink-0">
+                            <i data-lucide="${item.icone}" class="w-5 h-5"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-bold text-slate-900 truncate">${item.nome}</h4>
+                            <p class="text-xs font-semibold text-brand-pink mt-0.5">${formatCurrency(item.preco)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:border-brand-pink">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                                <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:border-brand-pink">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cartDrawer');
+            drawer.classList.toggle('hidden');
+            updateCartUI();
+        }
+
+        function checkoutOrder() {
+            if (cart.length === 0) return;
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast("Pedido enviado com sucesso! Em breve entraremos em contato.");
+        }
+
+        // Utilitários
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+```
